@@ -1,0 +1,11 @@
+{
+  "timestamp": "2025-10-17T21:08:23.499106",
+  "data_sources": [
+    "NHS Organisation Data Service (ODS)"
+  ],
+  "statistics": {
+    "total_trusts": 250,
+    "london_trusts": 15,
+    "sample_gp_count": 0
+  }
+}

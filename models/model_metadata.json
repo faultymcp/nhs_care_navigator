@@ -1,0 +1,187 @@
+{
+  "training_date": "2025-10-17T21:46:05.930149",
+  "model_version": "2.0-advanced",
+  "data_source": "NHS Digital API (optional) + Synthetic",
+  "random_forest": {
+    "n_samples": 2970,
+    "n_features": 10,
+    "features": [
+      "specialty_encoded",
+      "region_encoded",
+      "total_waiting",
+      "log_total_waiting",
+      "month_sin",
+      "month_cos",
+      "quarter",
+      "specialty_avg_wait",
+      "region_avg_wait",
+      "capacity_pressure"
+    ],
+    "feature_order": [
+      "specialty_encoded",
+      "region_encoded",
+      "total_waiting",
+      "log_total_waiting",
+      "month_sin",
+      "month_cos",
+      "quarter",
+      "specialty_avg_wait",
+      "region_avg_wait",
+      "capacity_pressure"
+    ],
+    "performance": {
+      "train_mae": 4.716873595565174,
+      "test_mae": 6.474489218966394,
+      "train_r2": 0.5879277919614607,
+      "test_r2": 0.25753581488349575,
+      "cv_mae_mean": 6.019902215590319,
+      "cv_mae_std": 0.168955025865534
+    },
+    "feature_importance": [
+      {
+        "feature": "specialty_avg_wait",
+        "importance": 0.3376474171195672
+      },
+      {
+        "feature": "specialty_encoded",
+        "importance": 0.1557881115551823
+      },
+      {
+        "feature": "region_avg_wait",
+        "importance": 0.14490836066561114
+      },
+      {
+        "feature": "capacity_pressure",
+        "importance": 0.07773513844082315
+      },
+      {
+        "feature": "log_total_waiting",
+        "importance": 0.07401556299951868
+      },
+      {
+        "feature": "total_waiting",
+        "importance": 0.06931779436220491
+      },
+      {
+        "feature": "region_encoded",
+        "importance": 0.04937912530544803
+      },
+      {
+        "feature": "month_cos",
+        "importance": 0.037052048504705795
+      },
+      {
+        "feature": "month_sin",
+        "importance": 0.034262071148126676
+      },
+      {
+        "feature": "quarter",
+        "importance": 0.019894369898812287
+      }
+    ]
+  },
+  "kmeans": {
+    "n_samples": 8104,
+    "n_clusters": 3,
+    "features": [
+      "urgency_score",
+      "waiting_months",
+      "has_worsening_symptoms",
+      "has_red_flags",
+      "capacity_pressure",
+      "age",
+      "comorbidities",
+      "functional_impact"
+    ],
+    "silhouette_score": 0.25442718779016715,
+    "cluster_profiles": {
+      "0": {
+        "size": 1874,
+        "pct_of_total": 23.124383020730505,
+        "avg_urgency": 4.335857887976458,
+        "avg_wait_months": 17.33724653148346,
+        "avg_age": 54.19637139807897,
+        "pct_red_flags": 100.0,
+        "pct_worsening": 49.1462113127001,
+        "name": "\ud83d\udea8 CRITICAL - Emergency Symptoms",
+        "priority": 1
+      },
+      "1": {
+        "size": 806,
+        "pct_of_total": 9.945705824284303,
+        "avg_urgency": 3.001635246936148,
+        "avg_wait_months": 17.359801488833746,
+        "avg_age": 54.26178660049628,
+        "pct_red_flags": 0.0,
+        "pct_worsening": 100.0,
+        "name": "\u23f0 OVERDUE - Extended Wait",
+        "priority": 4
+      },
+      "2": {
+        "size": 5424,
+        "pct_of_total": 66.92991115498519,
+        "avg_urgency": 1.7413158636772683,
+        "avg_wait_months": 17.30604719764012,
+        "avg_age": 53.51106194690266,
+        "pct_red_flags": 0.0,
+        "pct_worsening": 0.0,
+        "name": "\u23f0 OVERDUE - Extended Wait",
+        "priority": 4
+      }
+    }
+  },
+  "lookups": {
+    "specialty_avg_wait": {
+      "0": 28.211,
+      "1": 22.478,
+      "2": 26.285,
+      "3": 24.115,
+      "4": 18.404,
+      "5": 19.811,
+      "6": 33.337,
+      "7": 27.844,
+      "8": 35.378,
+      "9": 26.293,
+      "10": 21.989
+    },
+    "region_avg_wait": {
+      "0": 22.706,
+      "1": 26.882,
+      "2": 31.621,
+      "3": 21.721,
+      "4": 28.715,
+      "5": 26.9,
+      "6": 23.615,
+      "7": 25.173,
+      "8": 25.148
+    }
+  },
+  "defaults": {
+    "total_waiting_median": 2087,
+    "capacity_pressure_median": 0.9803084190590647
+  },
+  "specialties": [
+    "Cardiology",
+    "Dermatology",
+    "ENT",
+    "Gastroenterology",
+    "General Surgery",
+    "Gynaecology",
+    "Neurology",
+    "Ophthalmology",
+    "Orthopaedics",
+    "Respiratory",
+    "Urology"
+  ],
+  "regions": [
+    "East Midlands",
+    "East of England",
+    "London",
+    "North East",
+    "North West",
+    "South East",
+    "South West",
+    "West Midlands",
+    "Yorkshire and the Humber"
+  ]
+}
